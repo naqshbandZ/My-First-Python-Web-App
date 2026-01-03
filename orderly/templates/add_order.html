@@ -1,0 +1,114 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+
+    .custom-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(92, 230, 122, 0.3); border-radius: 10px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(92, 230, 122, 0.5); }
+
+
+    .btn-green {
+        background-color: #5ce67a !important;
+        color: #121212 !important;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.2s;
+    }
+    .btn-green:hover { background-color: #4cd167 !important; transform: scale(1.02); }
+
+
+    .bg-dark-panel { background-color: #1f2933; }
+
+  
+    .form-input {
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        background: #323f4b;
+        color: white;
+        text-align: center;
+        outline: none;
+        width: 100%;
+        font-size: 1rem;
+    }
+</style>
+
+<div style="position: fixed; top: 12px; right: 25px; z-index: 10000;">
+    <a href="{{ url_for('logout') }}" class="btn-green" style="padding: 6px 18px; font-size: 0.85em;">Logout</a>
+</div>
+
+<main style="padding-top: 15vh; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; box-sizing: border-box; padding-bottom: 50px;">
+
+    <div class="bg-dark-panel" style="width: 90%; max-width: 900px; height: 80vh; display: flex; flex-direction: column; gap: 25px; position: relative; padding: 40px; border-radius: 40px; color: white; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+
+        <div style="text-align: center; flex-shrink: 0;">
+            <h2 style="margin: 0 0 10px 0; font-weight: normal; font-size: 2.2rem; letter-spacing: 1px;">Employee Dashboard</h2>
+            <div style="display: flex; justify-content: center; gap: 20px; font-size: 1.1rem; opacity: 0.9;">
+                <p><strong>User:</strong> <span style="color: #5ce67a; font-weight: bold;">{{ user.username }}</span></p>
+                <p><strong>Store:</strong> <span style="color: #5ce67a; font-weight: bold;">{{ user.place_name }}</span></p>
+            </div>
+        </div>
+
+        <div style="text-align: center; flex-shrink: 0; background: rgba(0,0,0,0.2); padding: 25px; border-radius: 25px;">
+            <h3 style="margin-top: 0; font-weight: normal; margin-bottom: 15px; font-size: 1.4rem;">Add New Order</h3>
+            <form action="/add_order" method="post" style="display:flex; flex-direction:column; gap:12px; align-items:center; max-width: 600px; margin: 0 auto;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%;">
+                    <input type="text" name="department" placeholder="Department (optional)" class="form-input">
+                    <input type="text" name="order_title" placeholder="Order Title" required class="form-input">
+                </div>
+                <textarea name="description" placeholder="Order Description (optional)" rows="2" class="form-input" style="resize: none;"></textarea>
+                <button type="submit" class="btn-green" style="width: 220px; margin-top: 5px; font-size: 1rem;">Add Order</button>
+            </form>
+        </div>
+
+        <div style="flex-grow: 1; display: flex; flex-direction: column; min-height: 0;">
+            <h3 style="margin: 0 0 15px 0; font-weight: normal; opacity: 0.8; text-align: center; font-size: 1.4rem;">Your Recent Orders</h3>
+            <div class="custom-scroll" style="flex-grow: 1; overflow-y: auto; overflow-x: auto; border-radius: 15px; background: rgba(0,0,0,0.1);">
+                <table style="width:100%; border-collapse: collapse; text-align:left; min-width:700px;">
+                    <thead style="position: sticky; top: 0; background: #242e38; z-index: 1;">
+                        <tr style="border-bottom: 3px solid #323f4b;">
+                            <th style="padding:18px; font-weight: 600; width: 25%;">Title / Dept</th>
+                            <th style="padding:18px; font-weight: 600; width: 45%;">Description</th>
+                            <th style="padding:18px; font-weight: 600; width: 30%;">Date & Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr style="border-bottom: 1px solid #323f4b; transition: background 0.2s;">
+                            <td style="padding:18px; vertical-align: top;">
+                                <div style="font-weight: bold; font-size: 1.05rem; margin-bottom: 4px;">{{ order.title }}</div>
+                                <div style="color: #5ce67a; font-size: 0.85em; background: rgba(92, 230, 122, 0.1); display: inline-block; padding: 2px 8px; border-radius: 4px;">
+                                    {{ order.department or 'General' }}
+                                </div>
+                            </td>
+                            <td style="padding:18px; vertical-align: top; line-height: 1.4; opacity: 0.9;">
+                                {{ order.description or '<span style="opacity: 0.3;">- No description -</span>'|safe }}
+                            </td>
+                            <td style="padding:18px; vertical-align: top; font-size: 0.9em; opacity: 0.6; font-family: monospace;">
+                                {{ order.created_at }}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3" style="padding:60px; text-align:center; opacity: 0.4; font-style: italic;">
+                                <i class="fa fa-folder-open" style="display: block; font-size: 2rem; margin-bottom: 10px;"></i>
+                                No orders found in your history.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+{% endblock %}

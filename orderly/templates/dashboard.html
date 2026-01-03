@@ -1,0 +1,125 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+
+
+    .btn-green {
+        background-color: #5ce67a !important;
+        color: #121212 !important;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.2s;
+    }
+    .btn-green:hover { background-color: #4cd167 !important; transform: scale(1.02); }
+
+
+    .bg-dark-panel { background-color: #1f2933; }
+
+
+    .form-input {
+        padding: 15px;
+        border-radius: 12px;
+        border: none;
+        background: #323f4b;
+        color: white;
+        text-align: center;
+        outline: none;
+    }
+</style>
+
+<div style="position: fixed; top: 12px; right: 25px; z-index: 10000;">
+    <a href="{{ url_for('logout') }}" class="btn-green" style="padding: 6px 18px; font-size: 0.85em;">Logout</a>
+</div>
+
+<main style="padding-top: 20vh; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; box-sizing: border-box; padding-bottom: 50px;">
+
+    <div style="width: 95%; max-width: 1400px; display: grid; grid-template-columns: 1fr 2fr 1.2fr; grid-template-rows: auto 1fr; gap: 20px; height: 70vh;">
+
+        <div class="bg-dark-panel" style="padding: 30px; border-radius: 40px; display: flex; flex-direction: column; justify-content: center; text-align: left; color: white;">
+            <p style="margin: 5px 0; font-size: 1.1em; opacity: 0.9;"><strong>business name:</strong> {{ user.place_name }}</p>
+            <p style="margin: 5px 0; font-size: 1.1em; opacity: 0.9;"><strong>manager name:</strong> {{ user.username }}</p>
+        </div>
+
+        <div class="bg-dark-panel" style="display: flex; align-items: center; justify-content: center; border-radius: 40px;">
+            <h1 style="font-size: 3.5rem; margin: 0; font-weight: normal; color: white; opacity: 0.9; letter-spacing: 2px;">Dashboard</h1>
+        </div>
+
+        <div class="bg-dark-panel" style="grid-row: span 2; border-radius: 40px; padding: 40px 25px; display: flex; flex-direction: column; gap: 30px; overflow: hidden; color: white;">
+            <div style="text-align: center;">
+                <h2 style="margin-bottom: 20px; font-weight: normal; font-size: 1.5rem;">Add Employee</h2>
+                <form method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+                    <input type="text" name="emp_name" placeholder="user name" required class="form-input">
+                    <input type="password" name="emp_password" placeholder="password" required class="form-input">
+                    <button type="submit" class="btn-green" style="width: 100%;">Add</button>
+                </form>
+            </div>
+
+            <div style="flex-grow: 1; display: flex; flex-direction: column; min-height: 0;">
+                <h3 style="text-align: center; margin-bottom: 15px; opacity: 0.5; font-weight: normal; font-size: 1.1rem;">employees name</h3>
+                <div class="custom-scroll" style="overflow-y: auto; flex-grow: 1; padding-right: 5px;">
+                    {% for emp in employees %}
+                        <div style="padding:12px; text-align: center; background: #323f4b; margin-bottom: 8px; border-radius: 12px; font-size: 1rem;">{{ emp.username }}</div>
+                    {% else %}
+                         <p style="text-align: center; opacity: 0.4;">No employees</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-dark-panel" style="grid-column: span 2; border-radius: 40px; padding: 30px; display: flex; flex-direction: column; overflow: hidden; color: white;">
+            <h2 style="text-align: center; margin-bottom: 20px; font-weight: normal; font-size: 1.5rem;">order from emp</h2>
+
+            <div class="custom-scroll" style="flex-grow: 1; overflow: auto; border-radius: 15px;">
+                <table style="width:100%; border-collapse: collapse; text-align:left;">
+                    <thead style="position: sticky; top: 0; background: #242e38; z-index: 1;">
+                        <tr style="border-bottom: 2px solid #323f4b;">
+                            <th style="padding:15px; font-weight: 600;">Qty</th>
+                            <th style="padding:15px; font-weight: 600;">Title / Dept</th>
+                            <th style="padding:15px; font-weight: 600;">Emp</th>
+                            <th style="padding:15px; font-weight: 600;">Time</th>
+                            <th style="padding:15px; font-weight: 600;">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr style="border-bottom: 1px solid #323f4b;">
+                            <td style="padding:15px;">{{ order.quantity or '-' }}</td>
+                            <td style="padding:15px;">
+                                <span style="font-weight: 600;">{{ order.title }}</span><br>
+                                <small style="color: #5ce67a; opacity: 0.9;">{{ order.department or '-' }}</small>
+                            </td>
+                            <td style="padding:15px;">{{ order.username }}</td>
+                            <td style="padding:15px;">{{ order.created_at }}</td>
+                            <td style="padding:15px; opacity: 0.8;">{{ order.description or '-' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" style="padding: 40px; text-align: center; opacity: 0.4;">No orders yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="padding-top: 25px; text-align: center;">
+                <form method="get" action="{{ url_for('print_orders') }}" style="display: inline-flex; align-items: center; gap: 15px; background: rgba(0,0,0,0.1); padding: 10px 25px; border-radius: 20px;">
+                    <span style="opacity: 0.9; font-size: 0.95em;">Print Date:</span>
+                    <input type="date" name="date" required style="padding:8px 12px; border-radius:8px; border:none; background:#323f4b; color:white; outline: none;">
+                    <button type="submit" class="btn-green" style="padding: 8px 25px;">Print</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</main>
+{% endblock %}

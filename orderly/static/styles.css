@@ -1,0 +1,89 @@
+/* -------------------------
+   Body Background
+------------------------- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #121b22; /* very dark gray/WhatsApp dark */
+    color: white;
+}
+
+/* -------------------------
+   Navbar
+------------------------- */
+.custom-navbar {
+    background-color: rgba(255, 255, 255, 0.15); /* white transparent */
+    backdrop-filter: blur(5px); /* slight glass effect */
+}
+
+/* Navbar links */
+.navbar-brand, .navbar-nav .nav-link {
+    color: white !important;
+    font-weight: bold;
+}
+
+.navbar-brand i {
+    margin-right: 8px;
+}
+
+/* -------------------------
+   Main Block
+------------------------- */
+.block {
+    background-color: rgba(255, 255, 255, 0.1); /* white transparent */
+    padding: 50px 30px;
+    border-radius: 15px;
+    text-align: center;
+    min-width: 300px;
+}
+
+/* -------------------------
+   Buttons
+------------------------- */
+a.button {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 28px;
+    border-radius: 8px;
+    background-color: #25d366; /* solid WhatsApp green */
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: none; /* no hover effects */
+}
+
+a.button:hover {
+    background-color: #25d366;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+/* -------------------------
+   Main Layout
+------------------------- */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+/* Optional: header styling */
+header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+/* -------------------------
+   Responsive tweaks
+------------------------- */
+@media (max-width: 576px) {
+    .block {
+        padding: 30px 20px;
+        min-width: 250px;
+    }
+
+    a.button {
+        padding: 10px 20px;
+    }
+}

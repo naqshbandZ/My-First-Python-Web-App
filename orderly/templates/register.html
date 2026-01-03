@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}Manager Registration{% endblock %}
+
+{% block content %}
+<main>
+    <div class="block">
+        <header>
+            <h1>Register as Manager</h1>
+        </header>
+        <form action="{{ url_for('register') }}" method="POST">
+            <div class="mb-3">
+                <label for="username" class="form-label">User Name</label>
+                <input type="text" class="form-control" id="username" name="username" required>
+            </div>
+            <div class="mb-3">
+                <label for="place_name" class="form-label">Business Name</label>
+                <input type="text" class="form-control" id="place_name" name="place_name" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            <div class="mb-3">
+            <label for="role">Role:</label>
+                <select name="role" id="role" required>
+                    <option value="manager">Manager</option>
+                </div>
+    </select>
+            <a href="#" onclick="this.closest('form').submit()" class="button w-100 text-center">Register</a>
+        </form>
+        <p class="text-center mt-3">
+            Already registered? <a href="{{ url_for('login') }}">Login here</a>
+        </p>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,4 @@
+title: ORDERLY
+I built Orderly because I saw firsthand how much stores struggle with the old-fashioned "pen and paper" way of tracking inventory. While working in retail, I noticed that checking stock and writing down orders by hand was slow, messy, and led to tons of mistakes, so I wanted to create a digital solution that actually makes sense for a busy shop floor. My Flask app allows a manager to create a specific account for their store and then add their own employees to that location, keeping everything organized and private. Employees can quickly log in to submit digital orders for different departments, which the manager can then view in real time and even print out as a clean list for restocking. By using role based access and separating data by store name, I’ve made a system that replaces those lost notebooks with a professional dashboard that helps managers and staff communicate perfectly.
+
+
